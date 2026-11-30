@@ -32,7 +32,18 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp -R assets _site/assets
           touch _site/.nojekyll
+
+      - name: Verify published bank logos
+        run: |
+          for bank in melli mellat saman parsian saderat resalat pasargad blue; do
+            test -s "_site/assets/banks/${bank}.svg" || {
+              echo "Missing or empty bank logo: ${bank}"
+              exit 1
+            }
+          done
+          echo "All eight bank logos included in Pages artifact."
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
