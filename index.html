@@ -219,6 +219,62 @@
     .confirm-primary{width:100%;min-height:50px;border:0;border-radius:27px;background:#286DF1;color:#FFF;font-size:15px;font-weight:700}
     .confirm-edit{display:block;width:100%;margin-top:16px;padding:12px;border:0;background:transparent;font-size:14px;font-weight:600;color:#1D2223}
 
+
+    /* Settlement home — November 2026 visual redesign. */
+    .new-home{padding:22px 16px 138px;background:#E9EDEE}
+    .new-home .balance{border-radius:15px;margin-bottom:13px;padding:20px 17px 13px;box-shadow:none}
+    .new-home .balance .eyetext{font-size:14px;color:#565D60;font-weight:700;line-height:1.75}
+    .new-home .balance .balance-value{margin:8px 0 16px;font-size:33px;font-weight:800;line-height:1.5;display:flex;align-items:baseline;justify-content:center;gap:7px;letter-spacing:-.4px}
+    .new-home .balance-value small{font-size:17px;font-weight:600;margin:0}
+    .new-home .balance-note{padding:11px 0 0;font-size:11px;line-height:1.95}
+    .instant-bank-card{width:100%;display:block;text-align:right;border:1px solid #DCE1E2;border-radius:14px;background:#fff;margin:0 0 13px;padding:18px 0 14px;overflow:hidden;box-shadow:0 1px 2px #202A3008}
+    .bank-banner-head{display:flex;align-items:center;gap:12px;padding:0 17px 0 18px;direction:rtl}
+    .banner-bolt{background:#EDF4F1;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;flex:none;color:white}
+    .banner-bolt-inner{display:grid;place-items:center;background:#058F55;border-radius:50%;height:22px;width:22px}
+    .banner-bolt-inner svg{width:13px;height:13px}
+    .banner-copy{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+    .banner-copy strong{font-size:15px;font-weight:750;color:#151819;line-height:1.75}
+    .banner-copy small{color:#777E80;font-size:12px;font-weight:500;line-height:1.7}
+    .banner-arrow{color:#A7ADAE;flex:none}
+    .bank-logo-viewport{display:block;overflow:hidden;margin-top:18px;width:100%;direction:ltr;mask-image:linear-gradient(to right,transparent 0%,black 7%,black 93%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 7%,black 93%,transparent 100%)}
+    .bank-logo-track{display:flex;width:max-content;direction:ltr;animation:bank-logos-right 23s linear infinite;will-change:transform}
+    .bank-logo-group{display:flex;align-items:center;flex:none;gap:9px;padding-right:9px}
+    .bank-logo-tile{width:52px;height:52px;flex:none;border:1px solid #DDE1E2;background:#FFF;border-radius:11px;display:grid;place-items:center}
+    .bank-logo-tile img{width:39px;height:39px;object-fit:contain;display:block}
+    @keyframes bank-logos-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .instant-bank-card:hover .bank-logo-track,.instant-bank-card:focus-visible .bank-logo-track{animation-play-state:paused}
+    @media(prefers-reduced-motion:reduce){.bank-logo-track{animation:none;transform:none}}
+    .new-home .accounts{border-radius:15px;padding:3px 0 13px;margin:0}
+    .new-home .account-list{padding:0 16px}
+    .new-home .account-row{gap:12px;min-height:78px;padding:15px 1px 13px;border-bottom:1px solid #E6E8E9}
+    .new-home .account-row:last-child{border-bottom:1px solid #E6E8E9}
+    .new-home .bank-symbol{width:35px;height:35px;background:transparent!important;border-radius:5px}
+    .new-home .bank-symbol::before{display:none}
+    .bank-symbol .bank-logo-img{width:100%;height:100%;object-fit:contain;display:block}
+    .bank-symbol img.bank-logo-img{position:relative;z-index:1}
+    .new-home .account-copy{display:flex;flex-direction:column;gap:5px}
+    .new-home .owner{font-size:14px;line-height:1.6;font-weight:750}
+    .new-home .account-meta{display:flex;align-items:center;gap:7px;color:#7A8183;flex-wrap:wrap}
+    .new-home .bank-name{font-size:12px;line-height:1.6;margin:0;color:#7A8183}
+    .account-bullet{font-size:12px;color:#868C8D}
+    .new-home .capability{margin:0;padding:4px 8px;line-height:1.5;font-size:10px;border-radius:20px}
+    .new-home .capability.instant{background:#EAF4EF;color:#0C6949}
+    .new-home .capability.ach{background:#F3F4F4;color:#596164}
+    .new-home .circle{width:23px;height:23px;border:1.6px solid #161717;margin:0 2px 0 0}
+    .new-home .circle.checked{border:2px solid #050606;background:#050606}
+    .new-home .circle.checked:after{content:'';height:8px;width:8px;border-radius:50%;background:#fff}
+    .new-home .trash{width:31px;height:31px}
+    .home-account-actions{display:flex;direction:rtl;align-items:center;gap:11px;margin:13px 15px 0}
+    .home-add-account{flex:1;border:0;border-radius:26px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:15px;background:#EAEEEE;color:#171A1B;font-size:14px;font-weight:750}
+    .home-add-account:disabled{opacity:.55}
+    .home-manage{border:0;border-radius:50%;background:#EAEEEE;color:#171A1B;min-height:46px;width:46px;display:grid;place-items:center;flex:none}
+    .home-manage[data-editing="true"]{background:#1E2525;color:#fff}
+    .home-account-limit{font-size:10.5px;line-height:1.7;color:#888F91;text-align:center;margin:9px 16px 0}
+    .settlement-home-footer{padding:15px 16px 18px;background:#fff;box-shadow:none;border-top:0}
+    .settlement-main-action{width:100%;min-height:54px;background:#2C6EF2;border:0;border-radius:28px;color:#fff;font-size:17px;font-weight:750}
+    .settlement-main-action:disabled{background:#EDF0F0;color:#A9B0B1}
+    .new-home .empty{color:#7F8788;font-size:12px}
+
   </style>
 </head>
 <body>
@@ -263,7 +319,7 @@
     {id:'shahr',code:'061',name:'شهر',instant:false,abbr:'شهر',sampleOwner:'پریسا احمدی'},
     {id:'tejarat',code:'018',name:'تجارت',instant:false,abbr:'تجا',sampleOwner:'آرش شریفی'}
   ];
-  const S={screen:'home',modal:null,editing:false,accounts:[{id:1,bank:'melli'},{id:2,bank:'pasargad'},{id:3,bank:'blue'}],selected:2,remove:null,newBank:null,iban:'',inquiry:null,inquiryPending:false,review:null};
+  const S={screen:'home',modal:null,editing:false,accounts:[{id:1,bank:'saman',owner:'میرمحمد اسکندری غرقه'},{id:2,bank:'blue',owner:'میرمحمد اسکندری غرقه'}],selected:1,remove:null,newBank:null,iban:'',inquiry:null,inquiryPending:false,review:null};
   const $=id=>document.getElementById(id);
   const bank=id=>BANKS.find(b=>b.id===id);
   const current=()=>S.accounts.find(a=>a.id===S.selected);
@@ -303,24 +359,63 @@
     };
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||''}</svg>`;
   };
-  const badge=b=>`<span class="bank-symbol ${b.id}" aria-hidden="true">${b.abbr}</span>`;
+  // Authentic vector marks from houtanrocky/iranian-banks-react-icons (MIT);
+  // files copied into assets/banks, with attribution retained in this repository.
+  const logoIds=new Set(['saman','blue','melli','mellat','parsian','saderat','resalat','pasargad']);
+  const logoUrl=b=>logoIds.has(b.id)?'assets/banks/'+b.id+'.svg':null;
+  const badge=b=>`<span class="bank-symbol ${b.id}" aria-hidden="true">${logoUrl(b)?'<img class="bank-logo-img" src="'+logoUrl(b)+'" alt="" loading="lazy">':b.abbr}</span>`;
+  const instantBanks=()=>BANKS.filter(b=>b.instant);
+  const instantBankTicker=()=>{
+    const tiles=instantBanks().map(b=>`<span class="bank-logo-tile" title="بانک ${b.name}"><img src="${logoUrl(b)}" alt="" loading="lazy"></span>`).join('');
+    return `<span class="bank-logo-viewport" aria-hidden="true"><span class="bank-logo-track"><span class="bank-logo-group">${tiles}</span><span class="bank-logo-group">${tiles}</span></span></span>`;
+  };
+
   const status=b=>b.instant?`<span class="capability instant">${icon('bolt',12)} تسویه لحظه‌ای</span>`:`<span class="capability ach">${icon('clock',12)} فقط پایا</span>`;
   const shell=(title,back=false)=>`<div class="statusbar"><span>15:06</span><span class="status-icons">▮▮　◕ ᯤ　60% ▰</span></div><div class="navbar"><button class="icon-btn" data-action="${back?'back':'noop'}" aria-label="بازگشت">${icon('arrow',25)}</button><h2>${title}</h2></div>`;
   const discoverCard=(tiny=false)=>tiny?`<button class="sub-discover" data-action="discover">${icon('bolt',16)} کدام بانک‌ها تسویه لحظه‌ای دارند؟ ${icon('left',16)}</button>`:`<button class="discover" data-action="discover"><span class="discover-icon">${icon('bolt',23)}</span><span class="discover-copy"><strong>کدام بانک‌ها تسویه لحظه‌ای دارند؟</strong><span>قبل از افزودن حساب، بانک‌های پشتیبانی‌شده را ببینید</span></span><span class="discover-arrow">${icon('left',18)}</span></button>`;
   const bottomButtons=(a)=>{
-    if(!a)return `<div class="bottom"><button class="action disabled wide" disabled>ابتدا یک حساب انتخاب کنید</button></div>`;
+    if(!a)return '<div class="bottom settlement-home-footer"><button class="settlement-main-action" disabled>ابتدا حساب بانکی انتخاب کنید</button></div>';
     const b=bank(a.bank);
-    return `<div class="bottom"><div class="bottom-note ${b.instant?'good':''}">${b.instant?icon('bolt',14):icon('clock',14)}${b.instant?'حساب انتخاب‌شده، تسویه لحظه‌ای را پشتیبانی می‌کند.':'حساب انتخاب‌شده فقط از طریق پایا تسویه می‌شود.'}</div><div class="action-row"><button class="action ${b.instant?'dark':'disabled'}" data-action="instant" ${!b.instant?'disabled':''}>${b.instant?icon('bolt',17):''}تسویه لحظه‌ای</button><button class="action ${b.instant?'':'dark'}" data-action="ach">انتقال پایا</button></div></div>`;
+    const instant=b?.instant===true;
+    return '<div class="bottom settlement-home-footer"><button class="settlement-main-action" data-action="'+(instant?'instant':'ach')+'">'+(instant?'تسویه لحظه‌ای':'انتقال پایا')+'</button></div>';
   };
+
   function home(){
     const n=S.accounts.length;
-    $('screen').innerHTML=shell('تسویه اعتبار')+`<div class="page" style="padding-bottom:146px"><section class="card balance"><div class="eyetext">مبلغ قابل تسویه</div><div class="balance-value">۴۲,۸۶۳ <small>تومان</small></div><div class="balance-note">مبلغ ۵۰ هزار تومان در حساب شما باقی می‌ماند.</div></section>
-    ${discoverCard()}
-    <section class="card accounts"><div class="accounts-header"><strong>حساب‌های بانکی من</strong><div class="accounts-tools"><span class="account-counter">${nf(n)} از ۳</span><button class="manage-action" data-action="manage">${icon(S.editing?'check':'edit',15)} ${S.editing?'پایان':'مدیریت'}</button></div></div>
-    <div class="account-list">${S.accounts.map(a=>{let b=bank(a.bank),active=a.id===S.selected;return `<button type="button" class="account-row" data-action="${S.editing?'remove':'select'}" data-id="${a.id}" aria-pressed="${active}">${badge(b)}<span class="account-copy"><span class="owner">${a.owner||owner}</span><span class="bank-name">بانک ${b.name}</span>${status(b)}</span>${S.editing?`<span class="trash" aria-label="حذف حساب">${icon('trash',17)}</span>`:`<span class="circle ${active?'checked':''}">${active?icon('check',17):''}</span>`}</button>`}).join('')||'<div class="empty">حساب بانکی ثبت‌شده‌ای ندارید.</div>'}</div>
-    <div class="add-wrap"><button class="add-btn" data-action="add" ${n>=3?'disabled':''}>${icon('plus',18)} افزودن حساب بانکی جدید</button>${n>=3?'<p class="account-limit">حداکثر ۳ حساب؛ برای افزودن حساب جدید از «مدیریت» استفاده کنید.</p>':''}</div></section></div>`;
+    const instant=instantBanks();
+    $('screen').innerHTML=shell('تسویه حساب')+
+    '<div class="page new-home">'+
+      '<section class="card balance"><div class="eyetext">مبلغ قابل تسویه</div>'+
+        '<div class="balance-value"><span>۴۵۵٬۳۵۰</span><small>تومان</small></div>'+
+        '<div class="balance-note">مبلغ ۱۰ هزار تومان در حساب شما باقی می‌ماند.</div></section>'+
+      '<button class="instant-bank-card" data-action="discover" aria-label="مشاهده بانک‌های دارای تسویه لحظه‌ای">'+
+        '<span class="bank-banner-head"><span class="banner-bolt"><span class="banner-bolt-inner">'+icon('bolt',15)+'</span></span>'+
+          '<span class="banner-copy"><strong>تسویه لحظه‌ای در تپسی</strong><small>'+nf(instant.length)+' بانک در تپسی تسویه لحظه‌ای دارند</small></span>'+
+          '<span class="banner-arrow">'+icon('left',19)+'</span></span>'+
+        instantBankTicker()+
+      '</button>'+
+      '<section class="card accounts">'+
+        '<div class="account-list">'+
+          (S.accounts.map(a=>{
+            const b=bank(a.bank),active=a.id===S.selected;
+            return '<button type="button" class="account-row" data-action="'+(S.editing?'remove':'select')+'" data-id="'+a.id+'" aria-pressed="'+active+'">'+
+              badge(b)+
+              '<span class="account-copy"><span class="owner">'+(a.owner||owner)+'</span>'+
+              '<span class="account-meta"><span class="bank-name">'+b.name+'</span><span class="account-bullet">•</span>'+status(b)+'</span></span>'+
+              (S.editing?'<span class="trash" aria-label="حذف حساب">'+icon('trash',17)+'</span>':'<span class="circle '+(active?'checked':'')+'"></span>')+
+            '</button>';
+          }).join('')||'<div class="empty">حساب بانکی ثبت‌شده‌ای ندارید.</div>')+
+        '</div>'+
+        '<div class="home-account-actions">'+
+          '<button class="home-add-account" data-action="add" '+(n>=3?'disabled':'')+'>'+icon('plus',22)+' حساب بانکی جدید</button>'+
+          '<button class="home-manage" data-action="manage" data-editing="'+S.editing+'" aria-label="'+(S.editing?'پایان مدیریت حساب‌ها':'مدیریت حساب‌ها')+'">'+icon(S.editing?'check':'edit',21)+'</button>'+
+        '</div>'+
+        (n>=3?'<p class="home-account-limit">حداکثر ۳ حساب؛ برای افزودن حساب جدید یکی را حذف کنید.</p>':'')+
+      '</section>'+
+    '</div>';
     $('footer').innerHTML=bottomButtons(current());
   }
+
   function add(){
     const b=bankFromIban(ibanFull());
     const ready=!!(b&&validIban(ibanFull())&&!S.inquiryPending);
