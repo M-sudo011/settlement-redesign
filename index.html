@@ -275,6 +275,17 @@
     .settlement-main-action:disabled{background:#EDF0F0;color:#A9B0B1}
     .new-home .empty{color:#7F8788;font-size:12px}
 
+
+    /* Supported banks are directly visible on the Add IBAN screen. */
+    .inline-bank-discovery{margin-top:23px;background:#fff;border-radius:14px;padding:17px 15px 14px;border:1px solid #E5E8E9}
+    .inline-bank-discovery h3{margin:0;font-size:15px;font-weight:700;line-height:1.75;color:#171A1B}
+    .inline-banks-intro{font-size:11.5px;line-height:1.95;color:#656D6F;margin:7px 0 14px}
+    .inline-bank-discovery .grid-banks{gap:8px}
+    .inline-bank-discovery .bank-grid-item{min-height:84px;font-size:11px;gap:6px;border-radius:11px;background:#fff;padding:7px 3px;text-align:center}
+    .inline-bank-discovery .bank-symbol{width:37px;height:37px;background:transparent!important;border-radius:0}
+    .inline-bank-discovery .bank-symbol::before{display:none}
+    .inline-bank-discovery .sheet-footnote{margin:13px 0 0;padding:9px 10px;font-size:10.5px;line-height:1.85}
+
   </style>
 </head>
 <body>
@@ -365,6 +376,11 @@
   const logoUrl=b=>logoIds.has(b.id)?'assets/banks/'+b.id+'.svg':null;
   const badge=b=>`<span class="bank-symbol ${b.id}" aria-hidden="true">${logoUrl(b)?'<img class="bank-logo-img" src="'+logoUrl(b)+'" alt="" loading="lazy">':b.abbr}</span>`;
   const instantBanks=()=>BANKS.filter(b=>b.instant);
+  const supportedBankGrid=()=>`<div class="grid-banks">${instantBanks().map(x=>`<div class="bank-grid-item">${badge(x)}<span>بانک ${x.name}</span></div>`).join('')}</div>`;
+  const supportedBankIntro='اگر در یکی از بانک‌های زیر حساب دارید، می‌توانید با ثبت شماره شبای آن، از تسویه لحظه‌ای استفاده کنید.';
+  const supportedBankNote=()=>`<div class="sheet-footnote">${icon('info',18)}<div>حساب‌های «بلو» مشمول تسویه لحظه‌ای بانک سامان نیستند. این قابلیت ممکن است هنگام اختلال سرویس بانکی به طور موقت در دسترس نباشد.</div></div>`;
+  const inlineSupportedBanks=()=>`<section class="inline-bank-discovery" aria-labelledby="inline-banks-title"><h3 id="inline-banks-title">بانک‌های دارای تسویه لحظه‌ای</h3><p class="inline-banks-intro">${supportedBankIntro}</p>${supportedBankGrid()}${supportedBankNote()}</section>`;
+
   const instantBankTicker=()=>{
     const tiles=instantBanks().map(b=>`<span class="bank-logo-tile" title="بانک ${b.name}"><img src="${logoUrl(b)}" alt="" loading="lazy"></span>`).join('');
     return `<span class="bank-logo-viewport" aria-hidden="true"><span class="bank-logo-track"><span class="bank-logo-group">${tiles}</span><span class="bank-logo-group">${tiles}</span></span></span>`;
@@ -426,9 +442,7 @@
       '<div class="current-entry"><div class="iban-field">'+
       '<input id="iban" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0000 0000 0000 0000" maxlength="40" value="'+S.iban+'" '+(S.inquiryPending?'disabled':'')+' /></div>'+
       '<button class="current-primary '+(ready||S.inquiryPending?'enabled':'')+'" data-action="inquire" '+(!ready?'disabled':'')+'>'+buttonLabel+'</button></div>'+
-      '<button class="subtle-link" data-action="discover"><span><span>کدام بانک‌ها تسویه لحظه‌ای دارند؟</span><small>مشاهده بانک‌های پشتیبانی‌شده</small></span>'+icon('left',18)+'</button>'+
-      '<details class="prototype-details helper-sheet" id="demo-helper" '+(S.newBank?'open':'')+'><summary>'+icon('info',15)+' شماره شبای آزمایشی برای تست</summary>'+
-      '<div class="bank-options">'+BANKS.map(x=>'<button class="bank-option '+(x.id===S.newBank?'current':'')+'" data-action="demo" data-bank="'+x.id+'">'+x.name+'</button>').join('')+'</div></details></div>';
+      inlineSupportedBanks()+'</div>';
     $('footer').innerHTML='';
   }
   function confirmAccount(){
@@ -458,7 +472,7 @@
     if(!S.modal){$('modal').innerHTML='';return}
     let body='';
     if(S.modal==='discover'){
-      body=`<div class="sheet-heading"><h3 class="sheet-title">بانک‌های دارای تسویه لحظه‌ای</h3><button class="close" data-action="close" aria-label="بستن">${icon('close',18)}</button></div><p class="intro">اگر در یکی از بانک‌های زیر حساب دارید، می‌توانید با ثبت شماره شبای آن، از تسویه لحظه‌ای استفاده کنید.</p><div class="grid-banks">${BANKS.filter(x=>x.instant).map(x=>`<div class="bank-grid-item">${badge(x)}<span>بانک ${x.name}</span></div>`).join('')}</div><div class="sheet-footnote">${icon('info',18)}<div>حساب‌های «بلو» مشمول تسویه لحظه‌ای بانک سامان نیستند. این قابلیت ممکن است هنگام اختلال سرویس بانکی به طور موقت در دسترس نباشد.</div></div><button class="sheet-button" data-action="discovery-next">${S.accounts.length>=3?'مدیریت حساب‌ها برای افزودن حساب جدید':'افزودن حساب بانکی'}</button><button class="sheet-button quiet" style="margin-top:9px" data-action="close">بستن</button>`;
+      body=`<div class="sheet-heading"><h3 class="sheet-title">بانک‌های دارای تسویه لحظه‌ای</h3><button class="close" data-action="close" aria-label="بستن">${icon('close',18)}</button></div><p class="intro">${supportedBankIntro}</p>${supportedBankGrid()}${supportedBankNote()}<button class="sheet-button" data-action="discovery-next">${S.accounts.length>=3?'مدیریت حساب‌ها برای افزودن حساب جدید':'افزودن حساب بانکی'}</button><button class="sheet-button quiet" style="margin-top:9px" data-action="close">بستن</button>`;
     }else if(S.modal==='remove'){
       const a=S.accounts.find(x=>x.id===S.remove),b=bank(a?.bank);
       body=`<div class="sheet-heading"><h3 class="sheet-title">حذف حساب بانکی</h3><button class="close" data-action="close">${icon('close',18)}</button></div><p class="intro">آیا می‌خواهید حساب <strong>بانک ${b?.name||''}</strong> را از حساب‌های ثبت‌شده حذف کنید؟ پس از حذف، می‌توانید حساب دیگری اضافه کنید.</p><div class="sheet-actions"><button class="sheet-button" data-action="remove-confirm">حذف حساب</button><button class="sheet-button quiet" data-action="close">انصراف</button></div>`;
